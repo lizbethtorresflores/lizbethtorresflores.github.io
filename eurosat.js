@@ -1,70 +1,70 @@
-// EuroSAT is added after the existing content revisions and before page rendering.
+// Complete EuroSAT study, published from the final notebook.
 (() => {
   const repository = 'https://github.com/lizbethtorresflores/eurosat-land-cover-classification';
-  const colab = 'https://colab.research.google.com/github/lizbethtorresflores/eurosat-land-cover-classification/blob/main/projet_a_eurosat_g1_COMPLET_FR.ipynb';
+  const notebook = 'projet_a_eurosat_g1_complet.ipynb';
+  const colab = `https://colab.research.google.com/github/lizbethtorresflores/eurosat-land-cover-classification/blob/main/${notebook}`;
   const translations = {
     en: {
-      type: 'REMOTE SENSING · 2026',
-      title: 'EuroSAT · Multispectral land cover classification',
-      description: 'Classifying ten land cover classes from Sentinel-2 images using 26 spectral statistics and Random Forest. Spatial test: 84.15% accuracy and 0.836 macro F1.',
-      context: 'This academic team project uses 27,000 EuroSAT satellite image patches to predict one of ten land cover classes. Each 64 × 64-pixel patch contains 13 spectral bands. We built on a course notebook to study supervised learning with a geographic evaluation protocol.',
-      work: 'In this team study, we explored the images, checked exact duplicates and extracted the mean and standard deviation of each band. We combined StandardScaler with a 200-tree Random Forest, compared four configurations on validation, then refitted the pipeline on training and validation data. We examined permutation importance and classification errors.',
-      result: 'On the 5,528 spatial test patches, the model obtained 84.15% accuracy and 0.836 macro F1. A majority-class baseline obtained 10.35% accuracy. The 95% macro F1 interval was [0.786, 0.865], estimated from 1,000 spatial-block bootstrap samples. The repository includes the notebook, recorded outputs, predictions and preprocessing parameters.',
+      type: 'REMOTE SENSING · MACHINE LEARNING · 2026',
+      title: 'EuroSAT · From spectral statistics to deep learning',
+      description: 'Supervised learning, clustering and neural networks on 27,000 Sentinel-2 patches. ResNet-18 reaches 0.9510 macro F1 on the spatial test, averaged over three seeds.',
+      context: 'This academic team project studies ten EuroSAT land cover classes. Each of the 27,000 Sentinel-2 patches contains 64 × 64 pixels and 13 spectral bands. Starting from a course notebook, we studied classification with spectral statistics, groups discovered without labels, and convolutional networks compared with classical models.',
+      work: 'We checked duplicates, extracted 26 spectral statistics and used geographic blocks for evaluation. The supervised study combines scaling and Random Forest. Unsupervised exploration compares PCA, K-Means, Gaussian mixtures and Kohonen maps, with LOF and kNN for unusual patches. Finally, we compared Random Forest and XGBoost with a small CNN trained from scratch and an ImageNet-pretrained ResNet-18 adapted to all 13 bands, with three seeds per model.',
+      result: 'In the common training-only comparison, test macro F1 (mean ± standard deviation over three seeds) is 0.8201 ± 0.0029 for Random Forest, 0.8471 ± 0.0003 for XGBoost, 0.9034 ± 0.0184 for the small CNN and 0.9510 ± 0.0073 for ResNet-18. ResNet-18 averages 95.01% accuracy. The full notebook includes code, saved outputs, learning curves, confusion matrices and error analysis.',
       deepDive: [
-        { title: 'Spatial evaluation', text: 'We used 50 km geographic blocks and a minimum 2 km distance between patch centers in different sets. After the buffer exclusions, the split contains 16,995 training, 4,144 validation and 5,528 test patches. The scaler is fitted on the data used for training at each stage, excluding the test set.' },
-        { title: 'Errors and interpretation', text: 'SeaLake and Forest obtained the strongest F1 scores: 0.997 and 0.972. Highway was the most difficult class, with 0.596 F1. AnnualCrop and PermanentCrop were confused in 74 patches in each direction. Spectral statistics discard object geometry, which may contribute to these errors.' },
-        { title: 'Scope and next steps', text: 'The prediction assigns one label to a whole patch. Results apply to this geographic split; transfer to another region or date needs independent evaluation. The test had already been consulted in an earlier evaluation, so the normalization rerun is not an independent validation. Future work could compare spectral indices, texture features and a convolutional network using a new final test.' }
+        { title: 'A shared geographic protocol', text: 'The split uses 50 km blocks and at least 2 km between patch centers in different sets: 16,995 training, 4,144 validation and 5,528 test patches, with 333 buffer exclusions. Preprocessing is fitted on training data. The earlier supervised section refits Random Forest on training plus validation; its 0.836 macro F1 belongs to that separate protocol.' },
+        { title: 'Unsupervised exploration', text: 'We compared spectral statistics, PCA representations and textures. K-Means with four groups was selected without class labels; these groups do not correspond one-to-one with the ten land cover classes. Gaussian mixtures, an 18 × 18 Kohonen map and LOF/kNN offer complementary views of structure and unusual patches.' },
+        { title: 'Neural networks and measured cost', text: 'Both networks use per-band normalization and shared flips and 90° rotations across all bands. Checkpoints and models are selected on validation. Mean recorded training times are about 18 minutes for the small CNN on CPU and 49 minutes for ResNet-18 on Intel graphics via DirectML, versus seconds for classical baselines; these times depend on the hardware.' },
+        { title: 'Uncertainty and limits', text: 'For seed 0, paired spatial-block bootstrap gives a ResNet-18 minus XGBoost macro F1 difference of +0.1096, with a 95% interval of [+0.0923, +0.1419] over 400 resamples. This differs from variability across seeds. All sections reuse the same spatial test, so this is not an independent external validation. Other regions or dates require new evaluation. Softmax scores are uncalibrated; architecture, pretraining and data representation change together.' }
       ],
-      captions: ['EuroSAT examples: AnnualCrop, Forest and HerbaceousVegetation, displayed with adjusted contrast.', 'Accuracy and macro F1 with 95% intervals estimated by spatial-block bootstrap.', 'Test confusion matrices: counts and proportions within each true class.'],
-      colabLabel: 'Open in Colab'
+      captions: ['EuroSAT examples: AnnualCrop, Forest and HerbaceousVegetation, with adjusted display contrast.', 'Final comparison on the same spatial test: mean macro F1 and training time, with three seeds per model.', 'ResNet-18 test confusion matrices for seed 0: counts and recall within each true class.'],
+      readLabel: 'Read full notebook', downloadLabel: 'Download .ipynb', colabLabel: 'Open in Colab'
     },
     fr: {
-      type: 'TÉLÉDÉTECTION · 2026',
-      title: 'EuroSAT · Classification de l’occupation du sol',
-      description: 'Classification de dix types d’occupation du sol à partir d’images Sentinel-2, avec 26 statistiques spectrales et une forêt aléatoire. Test spatial : 84,15 % d’accuracy et 0,836 de F1 macro.',
-      context: 'Ce projet académique en groupe utilise 27 000 patches satellitaires EuroSAT pour prédire une classe d’occupation du sol parmi dix. Chaque patch de 64 × 64 pixels contient 13 bandes spectrales. Le travail s’appuie sur un notebook de cours pour étudier l’apprentissage supervisé avec un protocole d’évaluation géographique.',
-      work: 'Dans ce travail en équipe, nous avons exploré les images, vérifié les copies exactes et extrait la moyenne et l’écart-type de chaque bande. Nous avons associé StandardScaler à une forêt de 200 arbres, comparé quatre configurations sur validation, puis réajusté la pipeline sur apprentissage et validation. Nous avons étudié les importances par permutation et les erreurs de classification.',
-      result: 'Sur les 5 528 patches du test spatial, le modèle obtient 84,15 % d’accuracy et 0,836 de F1 macro, contre 10,35 % d’accuracy pour la référence majoritaire. L’intervalle à 95 % du F1 macro est [0,786 ; 0,865], estimé par 1 000 rééchantillonnages de blocs spatiaux. Le dépôt conserve le notebook, ses sorties, les prédictions et les paramètres de normalisation.',
+      type: 'TÉLÉDÉTECTION · APPRENTISSAGE AUTOMATIQUE · 2026',
+      title: 'EuroSAT · Des statistiques spectrales au deep learning',
+      description: 'Apprentissage supervisé, clustering et réseaux de neurones sur 27 000 patches Sentinel-2. ResNet-18 atteint un F1 macro de 0,9510 sur le test spatial, en moyenne sur trois graines.',
+      context: 'Ce projet académique en groupe étudie dix classes d’occupation du sol dans EuroSAT. Chacun des 27 000 patches Sentinel-2 comporte 64 × 64 pixels et 13 bandes spectrales. À partir d’un notebook de cours, nous avons étudié la classification par statistiques spectrales, les groupes obtenus sans étiquettes et l’apport des réseaux convolutifs face aux modèles classiques.',
+      work: 'Nous avons vérifié les doublons, extrait 26 statistiques spectrales et construit une évaluation par blocs géographiques. La partie supervisée associe normalisation et forêt aléatoire. La partie non supervisée compare ACP, K-Means, mélanges gaussiens et cartes de Kohonen, avec LOF et kNN pour les patches atypiques. Enfin, Random Forest et XGBoost sont comparés à une petite CNN entraînée de zéro et à ResNet-18 pré-entraîné sur ImageNet, adapté aux 13 bandes, avec trois graines par modèle.',
+      result: 'Dans la comparaison commune sur l’apprentissage seul, le F1 macro de test (moyenne ± écart-type sur trois graines) vaut 0,8201 ± 0,0029 pour Random Forest, 0,8471 ± 0,0003 pour XGBoost, 0,9034 ± 0,0184 pour la petite CNN et 0,9510 ± 0,0073 pour ResNet-18. Ce dernier atteint 95,01 % d’accuracy moyenne. Le notebook complet conserve le code, les sorties, les courbes d’apprentissage, les matrices de confusion et l’analyse des erreurs.',
       deepDive: [
-        { title: 'Évaluation spatiale', text: 'Des blocs géographiques de 50 km et une distance minimale de 2 km entre les centres des patches d’ensembles différents réduisent la proximité spatiale. Après les exclusions de la zone tampon : 16 995 patches d’apprentissage, 4 144 de validation et 5 528 de test. Le normaliseur est ajusté sur les données d’apprentissage de chaque étape, sans le test.' },
-        { title: 'Erreurs et interprétation', text: 'SeaLake et Forest obtiennent les meilleurs F1 : 0,997 et 0,972. Highway est la classe la plus difficile, avec un F1 de 0,596. AnnualCrop et PermanentCrop sont confondues dans 74 patches dans chaque sens. Les statistiques spectrales perdent la géométrie des objets, ce qui peut contribuer aux erreurs.' },
-        { title: 'Portée et suites', text: 'La prédiction attribue une étiquette à un patch entier. Les résultats concernent ce découpage géographique ; une autre région ou date nécessite une évaluation indépendante. Le test ayant déjà été consulté, la réévaluation avec normalisation ne constitue pas une validation indépendante. Les suites envisagées sont les indices spectraux, les textures et un réseau convolutif, suivis d’un nouveau test final.' }
+        { title: 'Un protocole géographique commun', text: 'Le découpage utilise des blocs de 50 km et au moins 2 km entre les centres des patches d’ensembles différents : 16 995 patches d’apprentissage, 4 144 de validation et 5 528 de test ; 333 sont exclus par la zone tampon. Les prétraitements sont ajustés sur l’apprentissage. La première partie supervisée réajuste la forêt sur apprentissage et validation : son F1 de 0,836 relève de ce protocole distinct.' },
+        { title: 'Exploration sans étiquettes', text: 'Nous comparons statistiques spectrales, représentations ACP et textures. K-Means à quatre groupes est retenu sans utiliser les classes ; ses groupes ne correspondent pas un à un aux dix types de terrain. Les mélanges gaussiens, une carte de Kohonen de 18 × 18 et LOF/kNN complètent l’étude des structures et des patches atypiques.' },
+        { title: 'Réseaux et coût mesuré', text: 'Les deux réseaux utilisent une normalisation par bande et les mêmes retournements et rotations de 90° sur les 13 bandes. Les checkpoints et modèles sont choisis sur validation. Les durées moyennes enregistrées sont d’environ 18 minutes pour la petite CNN sur CPU et 49 minutes pour ResNet-18 sur GPU Intel via DirectML, contre quelques secondes pour les références classiques ; elles dépendent du matériel.' },
+        { title: 'Incertitudes et limites', text: 'Pour la graine 0, le bootstrap apparié par blocs estime un écart de F1 ResNet-18 moins XGBoost de +0,1096, avec un intervalle à 95 % de [+0,0923 ; +0,1419] sur 400 répétitions. Cet intervalle diffère de la variabilité entre graines. Toutes les parties réutilisent le même test spatial : il ne s’agit pas d’une validation externe indépendante. D’autres régions ou dates demandent une nouvelle évaluation. Les scores softmax ne sont pas calibrés ; architecture, pré-entraînement et représentation changent ensemble.' }
       ],
-      captions: ['Exemples EuroSAT : AnnualCrop, Forest et HerbaceousVegetation, avec contraste ajusté pour l’affichage.', 'Accuracy et F1 macro avec intervalles à 95 % par rééchantillonnage des blocs spatiaux.', 'Matrices de confusion du test : effectifs et proportions par vraie classe.'],
-      colabLabel: 'Ouvrir dans Colab'
+      captions: ['Exemples EuroSAT : AnnualCrop, Forest et HerbaceousVegetation, avec contraste ajusté pour l’affichage.', 'Comparaison finale sur le même test spatial : F1 macro moyen et durée d’entraînement, avec trois graines par modèle.', 'Matrices de confusion de ResNet-18 sur le test, graine 0 : effectifs et rappel par vraie classe.'],
+      readLabel: 'Lire le notebook complet', downloadLabel: 'Télécharger .ipynb', colabLabel: 'Ouvrir dans Colab'
     },
     es: {
-      type: 'TELEDETECCIÓN · 2026',
-      title: 'EuroSAT · Clasificación de cobertura del suelo',
-      description: 'Clasificación de diez coberturas del suelo en imágenes Sentinel-2 mediante 26 estadísticas espectrales y Random Forest. Test espacial: 84,15 % de exactitud y 0,836 de F1 macro.',
-      context: 'Este proyecto académico en equipo utiliza 27.000 imágenes satelitales EuroSAT para predecir una de diez clases de cobertura del suelo. Cada imagen de 64 × 64 píxeles contiene 13 bandas espectrales. Partimos de un notebook docente para estudiar aprendizaje supervisado con un protocolo de evaluación geográfico.',
-      work: 'En este trabajo en equipo, exploramos las imágenes, comprobamos duplicados exactos y calculamos la media y la desviación estándar de cada banda. Combinamos StandardScaler con un Random Forest de 200 árboles, comparamos cuatro configuraciones en validación y reajustamos la pipeline con entrenamiento y validación. Analizamos la importancia por permutación y los errores de clasificación.',
-      result: 'En las 5.528 imágenes del test espacial, el modelo obtuvo un 84,15 % de exactitud y un F1 macro de 0,836, frente al 10,35 % de exactitud de la referencia mayoritaria. El intervalo al 95 % del F1 macro es [0,786; 0,865], estimado con 1.000 remuestreos de bloques espaciales. El repositorio incluye el notebook, sus salidas, predicciones y parámetros de normalización.',
+      type: 'TELEDETECCIÓN · APRENDIZAJE AUTOMÁTICO · 2026',
+      title: 'EuroSAT · De las estadísticas espectrales al deep learning',
+      description: 'Aprendizaje supervisado, clustering y redes neuronales con 27.000 imágenes Sentinel-2. ResNet-18 alcanza un F1 macro de 0,9510 en el test espacial, como media de tres semillas.',
+      context: 'Este proyecto académico en equipo estudia diez clases de cobertura del suelo en EuroSAT. Cada una de las 27.000 imágenes Sentinel-2 tiene 64 × 64 píxeles y 13 bandas espectrales. A partir de un notebook docente, abordamos la clasificación mediante estadísticas espectrales, los grupos que aparecen sin etiquetas y la comparación entre redes convolucionales y modelos clásicos.',
+      work: 'Comprobamos duplicados, extrajimos 26 estadísticas espectrales y construimos una evaluación por bloques geográficos. La parte supervisada combina normalización y Random Forest. La parte no supervisada compara PCA, K-Means, mezclas gaussianas y mapas de Kohonen, con LOF y kNN para imágenes atípicas. Finalmente, comparamos Random Forest y XGBoost con una CNN pequeña entrenada desde cero y ResNet-18 preentrenada en ImageNet, adaptada a las 13 bandas, con tres semillas por modelo.',
+      result: 'En la comparación común con entrenamiento solo, el F1 macro de test (media ± desviación estándar de tres semillas) es 0,8201 ± 0,0029 para Random Forest, 0,8471 ± 0,0003 para XGBoost, 0,9034 ± 0,0184 para la CNN pequeña y 0,9510 ± 0,0073 para ResNet-18. Esta última alcanza una exactitud media del 95,01 %. El notebook completo conserva código, salidas, curvas de aprendizaje, matrices de confusión y análisis de errores.',
       deepDive: [
-        { title: 'Evaluación espacial', text: 'Usamos bloques geográficos de 50 km y una distancia mínima de 2 km entre los centros de imágenes de conjuntos distintos. Después de las exclusiones de la zona de separación quedan 16.995 imágenes de entrenamiento, 4.144 de validación y 5.528 de test. El normalizador se ajusta con los datos de entrenamiento de cada etapa, excluyendo el test.' },
-        { title: 'Errores e interpretación', text: 'SeaLake y Forest alcanzaron los mejores F1: 0,997 y 0,972. Highway fue la clase más difícil, con un F1 de 0,596. AnnualCrop y PermanentCrop se confundieron en 74 imágenes en cada sentido. Las estadísticas espectrales pierden la geometría de los objetos, lo que puede contribuir a estos errores.' },
-        { title: 'Alcance y próximos pasos', text: 'Se asigna una etiqueta a cada imagen completa. Los resultados corresponden a esta separación geográfica; otras regiones o fechas necesitan evaluación independiente. El test ya se había consultado antes, por lo que la reevaluación con normalización no constituye una validación independiente. Como siguientes pasos se proponen índices espectrales, texturas y una red convolucional, con un nuevo test final.' }
+        { title: 'Un protocolo geográfico común', text: 'Usamos bloques de 50 km y al menos 2 km entre centros de imágenes de conjuntos distintos: 16.995 de entrenamiento, 4.144 de validación y 5.528 de test; 333 quedan fuera por la zona de separación. Los preprocesamientos se ajustan con entrenamiento. La primera parte supervisada reajusta Random Forest con entrenamiento y validación: su F1 de 0,836 corresponde a ese protocolo distinto.' },
+        { title: 'Exploración sin etiquetas', text: 'Comparamos estadísticas espectrales, representaciones PCA y texturas. Se selecciona K-Means con cuatro grupos sin utilizar las clases; estos grupos no equivalen uno a uno a los diez tipos de terreno. Las mezclas gaussianas, un mapa de Kohonen de 18 × 18 y LOF/kNN complementan el análisis de estructuras e imágenes atípicas.' },
+        { title: 'Redes y coste medido', text: 'Ambas redes usan normalización por banda y los mismos giros de 90° y reflejos en las 13 bandas. Los checkpoints y modelos se eligen con validación. Los tiempos medios registrados son unos 18 minutos para la CNN pequeña en CPU y 49 minutos para ResNet-18 en GPU Intel mediante DirectML, frente a segundos para los modelos clásicos; dependen del equipo utilizado.' },
+        { title: 'Incertidumbre y límites', text: 'Para la semilla 0, el bootstrap pareado por bloques estima una diferencia de F1 de ResNet-18 menos XGBoost de +0,1096, con intervalo al 95 % de [+0,0923; +0,1419] en 400 remuestreos. Este intervalo es distinto de la variabilidad entre semillas. Todas las partes reutilizan el mismo test espacial: no constituye una validación externa independiente. Otras regiones o fechas requieren nueva evaluación. Los valores softmax no están calibrados; arquitectura, preentrenamiento y representación cambian a la vez.' }
       ],
-      captions: ['Ejemplos EuroSAT: AnnualCrop, Forest y HerbaceousVegetation, con contraste ajustado para su visualización.', 'Exactitud y F1 macro con intervalos al 95 % mediante remuestreo de bloques espaciales.', 'Matrices de confusión del test: cantidades y proporciones por clase real.'],
-      colabLabel: 'Abrir en Colab'
+      captions: ['Ejemplos EuroSAT: AnnualCrop, Forest y HerbaceousVegetation, con contraste ajustado para su visualización.', 'Comparación final en el mismo test espacial: F1 macro medio y tiempo de entrenamiento, con tres semillas por modelo.', 'Matrices de confusión de ResNet-18 en test, semilla 0: cantidades y recall por clase real.'],
+      readLabel: 'Leer el notebook completo', downloadLabel: 'Descargar .ipynb', colabLabel: 'Abrir en Colab'
     }
   };
-
   for (const lang of ['en', 'fr', 'es']) {
-    const { captions, colabLabel, ...content } = translations[lang];
-    const images = ['assets/eurosat-patches-rgb.png', 'assets/eurosat-test-metrics.png', 'assets/eurosat-confusion-matrix.png']
-      .map((src, index) => ({ src, caption: captions[index] }));
+    const { captions, readLabel, downloadLabel, colabLabel, ...content } = translations[lang];
+    const images = ['assets/eurosat-patches-rgb.png', 'assets/eurosat-dl-comparison.png', 'assets/eurosat-resnet-confusion.png'].map((src, index) => ({ src, caption: captions[index] }));
     const project = {
-      id: 'eurosat',
-      category: 'vision',
-      ...content,
-      tech: ['Python', 'scikit-learn', 'Random Forest', 'Sentinel-2'],
-      image: images[0].src,
-      imageAlt: images[0].caption,
-      images,
-      links: [['GitHub', repository], [colabLabel, colab]]
+      id: 'eurosat', category: 'vision', ...content,
+      tech: ['Python', 'scikit-learn', 'PyTorch', 'XGBoost', 'Sentinel-2'],
+      image: images[0].src, imageAlt: images[0].caption, images,
+      links: [[readLabel, 'notebooks/eurosat.html'], [downloadLabel, `notebooks/${notebook}`], ['GitHub', repository], [colabLabel, colab]]
     };
     const projects = copy[lang].projects;
-    projects.splice(projects.findIndex(item => item.id === 'vis-swir') + 1, 0, project);
+    const existing = projects.findIndex(item => item.id === 'eurosat');
+    if (existing >= 0) projects.splice(existing, 1, project);
+    else projects.splice(projects.findIndex(item => item.id === 'vis-swir') + 1, 0, project);
   }
 })();
